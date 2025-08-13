@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập về nhà: Nucleic Acid và Gene</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- MathJax for rendering formulas -->
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+          },
+          svg: {
+            fontCache: 'global'
+          },
+          chtml: {
+            fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2'
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Very light green background */
+        }
+        .tab-btn.active {
+            border-color: #f59e0b; /* Amber 500 */
+            color: #166534; /* Green 800 */
+            font-weight: 600;
+        }
+        .pill-btn {
+            background-image: linear-gradient(to right, #22c55e, #16a34a, #15803d);
+            transition: all 0.3s ease-in-out;
+        }
+        .pill-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(22, 163, 74, 0.3);
+        }
+        .content-card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+        }
+        /* Custom animation for SVG drawing */
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        .dna-strand {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 3s ease-out forwards;
+        }
+        .base-pair {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        /* Hide scrollbar for iframe container */
+        .iframe-container {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        .iframe-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 1. Intro "Book Cover" Page -->
+    <div id="intro-page" class="fixed inset-0 bg-green-900 bg-opacity-95 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-4 transition-opacity duration-700">
+        <!-- Ad Banner -->
+        <div id="ad-banner" class="absolute top-4 right-4 bg-white p-2 rounded-lg shadow-lg max-w-xs transition-transform duration-300">
+            <button id="close-ad" class="absolute -top-2 -right-2 bg-gray-800 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">&times;</button>
+            <img src="https://i.imgur.com/Y3hOJrn.png" alt="Quảng cáo" class="rounded-md w-full">
+        </div>
+
+        <div class="text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold text-amber-300" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">NUCLEIC ACID VÀ GENE</h1>
+            <p class="mt-4 text-xl md:text-2xl text-green-200">Bài giảng của Thầy Lâm</p>
+            <p class="mt-2 text-lg text-green-300 italic max-w-2xl mx-auto">"Khám phá cuốn sách vĩ đại nhất - cuốn sách của sự sống được viết bằng ngôn ngữ của gene."</p>
+            <button id="start-btn" class="mt-12 pill-btn text-white font-bold py-4 px-12 rounded-full text-xl shadow-lg">
+                Bắt đầu học
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. Main Content -->
+    <main id="main-content" class="container mx-auto p-4 md:p-8" style="display: none;">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-green-800">Bài học: Nucleic Acid và Gene</h1>
+            <p class="text-gray-600 mt-2">Lớp 9 - Môn Sinh Học</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="mb-8 border-b border-gray-200">
+            <nav class="flex -mb-px space-x-4 md:space-x-8" aria-label="Tabs">
+                <button class="tab-btn active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="intro">
+                    Giới thiệu
+                </button>
+                <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="topic1">
+                    Chủ đề 1: Cấu trúc ADN
+                </button>
+                <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="topic2">
+                    Chủ đề 2: Nhân đôi ADN
+                </button>
+                <button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="test">
+                    Kiểm tra
+                </button>
+            </nav>
+        </div>
+
+        <!-- Tab Content Panels -->
+        <div>
+            <!-- Intro Panel -->
+            <div id="intro" class="tab-content">
+                <div class="content-card p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-green-700 mb-4">Lời chào từ Thầy Lâm</h2>
+                    <div class="space-y-4 text-gray-700 leading-relaxed">
+                        <p>Các em học sinh thân mến,</p>
+                        <p>Hãy tưởng tượng mỗi sinh vật, từ con vi khuẩn nhỏ bé đến cây cổ thụ khổng lồ, hay chính bản thân chúng ta, đều chứa đựng một "cuốn sách hướng dẫn" vô cùng chi tiết. Cuốn sách đó không viết bằng chữ, mà bằng một ngôn ngữ đặc biệt, ngôn ngữ của sự sống. "Bảng chữ cái" của nó chỉ có 4 ký tự: A, T, G, C. Từ 4 ký tự này, tạo hóa đã viết nên vô vàn câu chuyện di truyền kỳ diệu.</p>
+                        <p>Trong bài học hôm nay, chúng ta sẽ cùng nhau giải mã những trang đầu tiên của cuốn sách vĩ đại đó. Chúng ta sẽ tìm hiểu về <strong class="text-green-600">Nucleic Acid</strong> - vật liệu tạo nên con chữ, và <strong class="text-amber-600">Gene</strong> - những câu văn chứa đựng mệnh lệnh của sự sống. Thầy tin rằng, khi kết thúc bài học, các em sẽ nhìn thế giới sinh vật quanh mình bằng một con mắt hoàn toàn khác, đầy thán phục và tò mò.</p>
+                        <p>Nào, chúng ta cùng bắt đầu hành trình khám phá nhé!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 1 Panel: DNA Structure -->
+            <div id="topic1" class="tab-content" style="display: none;">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="content-card p-6 md:p-8">
+                        <h2 class="text-2xl font-bold text-green-700 mb-4">Chủ đề 1: Cấu trúc ADN</h2>
+                        <div class="space-y-4">
+                            <p>ADN (Acid Deoxyribonucleic) là một chuỗi xoắn kép, trông giống như một chiếc thang dây bị xoắn lại. Mỗi bậc thang là một cặp base nitơ.</p>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li><strong>Thành phần:</strong> Gồm các nguyên tố C, H, O, N, P. ADN là một đại phân tử cấu tạo theo nguyên tắc đa phân, đơn phân là các Nucleotide.</li>
+                                <li><strong>Một Nucleotide gồm 3 thành phần:</strong>
+                                    <ul class="list-['-_'] list-inside ml-4">
+                                        <li>1 phân tử đường deoxyribose ($C_5H_{10}O_4$)</li>
+                                        <li>1 phân tử acid phosphoric ($H_3PO_4$)</li>
+                                        <li>1 trong 4 loại base nitơ: Adenine (A), Thymine (T), Guanine (G), Cytosine (C).</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Nguyên tắc bổ sung (NTBS):</strong> Các Nucleotide trên 2 mạch liên kết với nhau theo từng cặp. A luôn liên kết với T bằng 2 liên kết hydro, và G luôn liên kết với C bằng 3 liên kết hydro.</li>
+                            </ul>
+                            <div class="bg-green-50 p-4 rounded-lg mt-4">
+                                <h3 class="font-semibold text-green-800">Công thức và Ví dụ:</h3>
+                                <p class="mt-2">Hệ quả của NTBS:</p>
+                                <p class="text-center my-2 text-lg"> $A = T, G = C \implies A+G = T+C$ </p>
+                                <p>Tỉ lệ các loại đơn phân trong ADN:</p>
+                                <p class="text-center my-2 text-lg"> $\frac{A+T}{G+C} = \text{hằng số đặc trưng cho loài}$ </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card p-6 flex flex-col items-center justify-center">
+                        <h3 class="text-xl font-bold text-green-700 mb-4">Mô phỏng: Cấu trúc xoắn kép ADN</h3>
+                        <svg id="dna-structure-svg" class="w-full h-64 md:h-96"></svg>
+                        <button id="redraw-dna-btn" class="mt-4 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors">Vẽ lại</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic 2 Panel: DNA Replication -->
+            <div id="topic2" class="tab-content" style="display: none;">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="content-card p-6 md:p-8">
+                        <h2 class="text-2xl font-bold text-green-700 mb-4">Chủ đề 2: Quá trình nhân đôi ADN</h2>
+                        <div class="space-y-4">
+                            <p>Nhân đôi ADN (hay còn gọi là tái bản) là quá trình tạo ra hai phân tử ADN con giống hệt phân tử ADN mẹ. Quá trình này diễn ra theo <strong class="text-green-600">nguyên tắc bổ sung</strong> và <strong class="text-amber-600">nguyên tắc bán bảo toàn</strong> (trong mỗi ADN con, một mạch là của mẹ, mạch còn lại được tổng hợp mới).</p>
+                            <p><strong>Các bước chính:</strong></p>
+                            <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                                <li><strong>Tháo xoắn:</strong> Enzyme tháo xoắn làm phân tử ADN duỗi thẳng.</li>
+                                <li><strong>Tách mạch:</strong> Các liên kết hydro bị cắt đứt, 2 mạch đơn của ADN tách nhau ra.</li>
+                                <li><strong>Tổng hợp mạch mới:</strong> Enzyme ADN polymerase lắp ráp các Nucleotide tự do vào mỗi mạch khuôn theo NTBS (A-T, G-C).</li>
+                                <li><strong>Kết quả:</strong> Từ 1 ADN mẹ tạo ra 2 ADN con, mỗi ADN con có cấu trúc xoắn kép giống hệt ADN mẹ.</li>
+                            </ol>
+                             <div class="bg-yellow-50 p-4 rounded-lg mt-4">
+                                <h3 class="font-semibold text-amber-800">Ví dụ:</h3>
+                                <p class="mt-2">Nếu một phân tử ADN mẹ có trình tự một mạch là <code class="bg-gray-200 px-1 rounded">- A - T - G - G - C -</code> thì sau khi nhân đôi, hai phân tử ADN con sẽ được tạo ra, và mạch mới được tổng hợp trên mạch khuôn này sẽ có trình tự là <code class="bg-gray-200 px-1 rounded">- T - A - C - C - G -</code>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card p-6 flex flex-col items-center justify-center">
+                        <h3 class="text-xl font-bold text-green-700 mb-4">Mô phỏng: Quá trình nhân đôi</h3>
+                        <svg id="dna-replication-svg" class="w-full h-64 md:h-96"></svg>
+                        <button id="restart-replication-btn" class="mt-4 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors">Bắt đầu nhân đôi</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Panel -->
+            <div id="test" class="tab-content" style="display: none;">
+                 <div class="content-card p-2 md:p-4">
+                    <h2 class="text-2xl font-bold text-green-700 mb-4 text-center">Bài kiểm tra kiến thức</h2>
+                    <p class="text-center text-gray-600 mb-4">Hãy hoàn thành bài trắc nghiệm dưới đây để củng cố kiến thức đã học nhé!</p>
+                    <div class="w-full h-[600px] md:h-[800px] rounded-lg overflow-hidden border border-gray-300 iframe-container">
+                        <iframe src="https://nucleicacidvagen.netlify.app/" class="w-full h-full border-0" title="Bài kiểm tra Nucleic Acid và Gene"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Element Selection ---
+            const introPage = document.getElementById('intro-page');
+            const mainContent = document.getElementById('main-content');
+            const startBtn = document.getElementById('start-btn');
+            const adBanner = document.getElementById('ad-banner');
+            const closeAdBtn = document.getElementById('close-ad');
+            
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            const redrawDnaBtn = document.getElementById('redraw-dna-btn');
+            const restartReplicationBtn = document.getElementById('restart-replication-btn');
+
+            // --- Event Listeners ---
+
+            // Start Button
+            startBtn.addEventListener('click', () => {
+                introPage.style.opacity = '0';
+                setTimeout(() => {
+                    introPage.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    // Trigger the first animation when content is shown
+                    const activeTab = document.querySelector('.tab-btn.active').dataset.tab;
+                    handleTabAnimation(activeTab);
+                }, 700); // Match transition duration
+            });
+
+            // Close Ad Button
+            closeAdBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent triggering other clicks
+                adBanner.style.transform = 'scale(0)';
+                setTimeout(() => adBanner.style.display = 'none', 300);
+            });
+
+            // Tab Switching
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Deactivate all
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.style.display = 'none');
+
+                    // Activate clicked
+                    button.classList.add('active');
+                    const tabId = button.dataset.tab;
+                    document.getElementById(tabId).style.display = 'block';
+                    
+                    // Trigger animations for specific tabs
+                    handleTabAnimation(tabId);
+                });
+            });
+            
+            // Animation redraw/restart buttons
+            redrawDnaBtn.addEventListener('click', () => animateDnaStructure());
+            restartReplicationBtn.addEventListener('click', () => animateDnaReplication());
+
+            // --- SVG Animation Functions ---
+
+            function handleTabAnimation(tabId) {
+                if (tabId === 'topic1') {
+                    animateDnaStructure();
+                } else if (tabId === 'topic2') {
+                    animateDnaReplication();
+                }
+            }
+
+            // 1. DNA Structure Animation
+            function animateDnaStructure() {
+                const svg = document.getElementById('dna-structure-svg');
+                svg.innerHTML = ''; // Clear previous animation
+
+                const width = svg.clientWidth;
+                const height = svg.clientHeight;
+                const amplitude = width / 8;
+                const frequency = 5;
+                const numPairs = 20;
+
+                const createPath = (offsetX) => {
+                    let d = `M ${offsetX} 0`;
+                    for (let y = 0; y <= height; y++) {
+                        const x = Math.sin((y / height) * frequency) * amplitude + width / 2;
+                        d += ` L ${x} ${y}`;
+                    }
+                    return d;
+                };
+
+                const path1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path1.setAttribute('d', createPath(0));
+                path1.setAttribute('stroke', '#16a34a'); // green-600
+                path1.setAttribute('stroke-width', '4');
+                path1.setAttribute('fill', 'none');
+                path1.classList.add('dna-strand');
+                svg.appendChild(path1);
+
+                const path2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path2.setAttribute('d', createPath(Math.PI));
+                 let d2 = `M ${width/2} 0`;
+                 for (let y = 0; y <= height; y++) {
+                    const x = Math.sin((y / height) * frequency + Math.PI) * amplitude + width / 2;
+                    d2 += ` L ${x} ${y}`;
+                }
+                path2.setAttribute('d', d2);
+                path2.setAttribute('stroke', '#16a34a'); // green-600
+                path2.setAttribute('stroke-width', '4');
+                path2.setAttribute('fill', 'none');
+                path2.classList.add('dna-strand');
+                path2.style.animationDelay = '0.5s';
+                svg.appendChild(path2);
+
+                const colors = ['#f59e0b', '#3b82f6', '#ef4444', '#84cc16']; // amber, blue, red, lime
+                for (let i = 0; i < numPairs; i++) {
+                    const y = (height / numPairs) * (i + 0.5);
+                    const x1 = Math.sin((y / height) * frequency) * amplitude + width / 2;
+                    const x2 = Math.sin((y / height) * frequency + Math.PI) * amplitude + width / 2;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', x1);
+                    line.setAttribute('y1', y);
+                    line.setAttribute('x2', x2);
+                    line.setAttribute('y2', y);
+                    line.setAttribute('stroke', colors[i % 4]);
+                    line.setAttribute('stroke-width', '5');
+                    line.classList.add('base-pair');
+                    line.style.animationDelay = `${1.5 + i * 0.1}s`;
+                    svg.appendChild(line);
+                }
+            }
+
+            // 2. DNA Replication Animation
+            function animateDnaReplication() {
+                const svg = document.getElementById('dna-replication-svg');
+                svg.innerHTML = ''; // Clear previous animation
+
+                const width = svg.clientWidth;
+                const height = svg.clientHeight;
+                const strandWidth = 20;
+                const numPairs = 15;
+                const pairHeight = height / (numPairs + 2);
+                const colors = ['#f59e0b', '#3b82f6']; // A-T, G-C colors
+
+                // Create initial strands and pairs
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                svg.appendChild(g);
+
+                const leftStrand = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                leftStrand.setAttribute('x', width / 2 - strandWidth - 5);
+                leftStrand.setAttribute('y', 0);
+                leftStrand.setAttribute('width', 10);
+                leftStrand.setAttribute('height', height);
+                leftStrand.setAttribute('fill', '#16a34a');
+                leftStrand.setAttribute('rx', 5);
+                g.appendChild(leftStrand);
+
+                const rightStrand = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rightStrand.setAttribute('x', width / 2 + 5);
+                rightStrand.setAttribute('y', 0);
+                rightStrand.setAttribute('width', 10);
+                rightStrand.setAttribute('height', height);
+                rightStrand.setAttribute('fill', '#16a34a');
+                rightStrand.setAttribute('rx', 5);
+                g.appendChild(rightStrand);
+                
+                for (let i = 0; i < numPairs; i++) {
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', width / 2 - strandWidth + 5);
+                    line.setAttribute('y1', pairHeight * (i + 1));
+                    line.setAttribute('x2', width / 2 + 5);
+                    line.setAttribute('y2', pairHeight * (i + 1));
+                    line.setAttribute('stroke', colors[i%2]);
+                    line.setAttribute('stroke-width', '4');
+                    g.appendChild(line);
+                }
+
+                // Animate unzipping and replication
+                const separation = width / 4;
+                const duration = 3000; // 3 seconds
+
+                leftStrand.animate([
+                    { transform: 'translateX(0)' },
+                    { transform: `translateX(-${separation}px)` }
+                ], { duration, fill: 'forwards', delay: 500 });
+
+                rightStrand.animate([
+                    { transform: 'translateX(0)' },
+                    { transform: `translateX(${separation}px)` }
+                ], { duration, fill: 'forwards', delay: 500 });
+                
+                // Remove old pairs and draw new ones
+                setTimeout(() => {
+                    g.querySelectorAll('line').forEach(line => line.remove());
+
+                    // Create new strands and pairs
+                    for (let i = 0; i < numPairs; i++) {
+                        const y = pairHeight * (i + 1);
+                        
+                        // New right strand for left template
+                        const newRightLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        newRightLine.setAttribute('x1', width / 2 - strandWidth + 5 - separation);
+                        newRightLine.setAttribute('y1', y);
+                        newRightLine.setAttribute('x2', width / 2 - separation);
+                        newRightLine.setAttribute('y2', y);
+                        newRightLine.setAttribute('stroke', colors[i%2]);
+                        newRightLine.setAttribute('stroke-width', '4');
+                        newRightLine.classList.add('base-pair');
+                        newRightLine.style.animationDelay = `${i * 0.1}s`;
+                        svg.appendChild(newRightLine);
+                        
+                        // New left strand for right template
+                        const newLeftLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        newLeftLine.setAttribute('x1', width / 2 + 5 + separation);
+                        newLeftLine.setAttribute('y1', y);
+                        newLeftLine.setAttribute('x2', width / 2 + strandWidth + separation);
+                        newLeftLine.setAttribute('y2', y);
+                        newLeftLine.setAttribute('stroke', colors[i%2]);
+                        newLeftLine.setAttribute('stroke-width', '4');
+                        newLeftLine.classList.add('base-pair');
+                        newLeftLine.style.animationDelay = `${i * 0.1}s`;
+                        svg.appendChild(newLeftLine);
+                    }
+                    
+                    // Draw new backbones
+                    const newRightBackbone = rightStrand.cloneNode();
+                    newRightBackbone.setAttribute('fill', '#f59e0b');
+                    newRightBackbone.setAttribute('x', width / 2 - separation - 10);
+                    newRightBackbone.classList.add('base-pair');
+                    svg.appendChild(newRightBackbone);
+
+                    const newLeftBackbone = leftStrand.cloneNode();
+                    newLeftBackbone.setAttribute('fill', '#f59e0b');
+                    newLeftBackbone.setAttribute('x', width / 2 + strandWidth + separation);
+                    newLeftBackbone.classList.add('base-pair');
+                    svg.appendChild(newLeftBackbone);
+
+                }, duration + 500);
+
+            }
+        });
+    </script>
+
+</body>
+</html>
